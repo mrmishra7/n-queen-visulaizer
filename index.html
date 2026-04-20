@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>N-Queens Visualizer (Vanilla JS)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1 class="title">N-Queens Visualizer</h1>
+          <p class="subtitle">
+            Watch backtracking solve the problem step-by-step: try → conflict → place → backtrack.
+          </p>
+        </div>
+        <a class="link" href="https://en.wikipedia.org/wiki/Eight_queens_puzzle" target="_blank" rel="noreferrer">
+          Learn more
+        </a>
+      </header>
+
+      <main class="main">
+        <section class="panel">
+          <div class="controls">
+            <div class="control">
+              <label for="nInput">Board size (N)</label>
+              <input id="nInput" type="number" min="4" max="14" value="8" />
+            </div>
+
+            <div class="control">
+              <label for="speedInput">Speed</label>
+              <div class="speedRow">
+                <input id="speedInput" type="range" min="1" max="100" value="60" />
+                <output id="speedLabel" for="speedInput">Normal</output>
+              </div>
+              <div class="hint">Drag the dial: left = slower, right = faster.</div>
+            </div>
+
+            <div class="buttons">
+              <button id="buildBtn" class="btn primary" type="button">Build steps</button>
+              <button id="playPauseBtn" class="btn" type="button" disabled>Play</button>
+              <button id="stepBtn" class="btn" type="button" disabled>Step</button>
+              <button id="resetBtn" class="btn" type="button" disabled>Reset</button>
+            </div>
+          </div>
+
+          <div class="status">
+            <div class="statusRow">
+              <div class="badge" id="statusBadge">Ready</div>
+              <div class="statusText" id="statusText">Choose N and click “Build steps”.</div>
+            </div>
+
+            <div class="progress">
+              <div class="progressMeta">
+                <span id="stepCounter">Step 0 / 0</span>
+                <span id="solutionCounter">Solutions found: 0</span>
+              </div>
+              <div class="progressBar" aria-hidden="true">
+                <div class="progressFill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="explain">
+            <h2 class="sectionTitle">Explanation</h2>
+            <div class="explainCard">
+              <div class="explainNow" id="explainNow">—</div>
+              <div class="explainSmall" id="explainSmall">
+                The solver places queens row-by-row. If it hits a dead end, it backtracks.
+              </div>
+            </div>
+
+            <h2 class="sectionTitle">Move log</h2>
+            <div class="log" role="log" aria-live="polite" aria-relevant="additions text" id="log"></div>
+          </div>
+        </section>
+
+        <section class="boardWrap">
+          <div class="boardHeader">
+            <h2 class="sectionTitle">Board</h2>
+            <div class="boardHelp">Queen = ♛. Highlight shows the current cell being tried/changed.</div>
+          </div>
+          <div id="board" class="board" aria-label="N-Queens board"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>Vanilla JavaScript. No libraries.</div>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
